@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090711">
+  <meta name="description" content="Linux System Monitor — outil Python léger pour surveiller CPU, mémoire et stockage depuis le terminal.">
+  <meta property="og:title" content="Linux System Monitor | Johanna Foolchand">
+  <meta property="og:description" content="Un outil Python simple pour observer les ressources système, avec tests automatisés et CI.">
+  <meta property="og:type" content="website">
+  <title>Linux System Monitor — Python · Systems</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Linux System Monitor, accueil"><span class="brand-mark">⌁</span><span>JFOOLCHAND<span class="brand-sub">SYSTEMS / PYTHON</span></span></a>
+    <nav aria-label="Navigation principale"><a href="#overview">Présentation</a><a href="#stack">Architecture</a><a class="nav-cta" href="https://github.com/johannafoolchand/linux-system-monitor" target="_blank" rel="noreferrer">Voir le code <span>↗</span></a></nav>
+  </header>
+  <main id="top">
+    <section class="hero" id="overview">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse"></span> PYTHON PROJECT <span class="eyebrow-divider">/</span> LINUX & SYSTEMS</p>
+        <h1>Understand your<br><span>system.</span></h1>
+        <p class="lead">Un moniteur système léger en Python pour obtenir une lecture claire des ressources essentielles : processeur, mémoire vive et stockage.</p>
+        <div class="actions"><a class="button button-primary" href="https://github.com/johannafoolchand/linux-system-monitor" target="_blank" rel="noreferrer">Explorer le dépôt <span>↗</span></a><a class="button button-quiet" href="#quickstart">Installation rapide <span>↓</span></a></div>
+        <div class="hero-meta"><span><i></i> Python 3.10+</span><span>Linux · macOS</span><span>CLI · JSON</span></div>
+      </div>
+      <div class="terminal" aria-label="Exemple de sortie du terminal, valeurs illustratives">
+        <div class="terminal-bar"><div class="window-dots"><i></i><i></i><i></i></div><span>system-monitor — preview</span><span class="terminal-lock">● LOCAL</span></div>
+        <div class="terminal-body">
+          <p class="terminal-command"><b>$</b> python monitor.py</p>
+          <p class="terminal-title">SYSTEM MONITOR <span>────────────────</span></p>
+          <div class="metric"><span>HOST</span><b>Linux / Ubuntu</b></div>
+          <div class="metric"><span>CPU USAGE</span><b class="metric-value">24.8<span>%</span></b></div>
+          <div class="meter"><i style="width:24.8%"></i></div>
+          <div class="metric"><span>RAM USAGE</span><b class="metric-value">61.2<span>%</span></b></div>
+          <div class="meter"><i style="width:61.2%"></i></div>
+          <div class="metric"><span>DISK USAGE</span><b class="metric-value">38.5<span>%</span></b></div>
+          <div class="meter"><i style="width:38.5%"></i></div>
+          <p class="terminal-note">Preview illustrative · mesures collectées<br>sur la machine qui exécute le script.</p>
+          <p class="terminal-prompt"><b>$</b> <span class="cursor"></span></p>
+        </div>
+      </div>
+    </section>
+    <section class="stats" aria-label="Résumé du projet">
+      <div><strong>03</strong><span>ressources surveillées</span></div><div><strong>02</strong><span>formats de sortie</span></div><div><strong>CI</strong><span>tests automatisés</span></div><div><strong>1</strong><span>dépendance principale</span></div>
+    </section>
+    <section class="section" id="stack">
+      <div class="section-heading"><p class="eyebrow">01 / CAPABILITIES</p><h2>Small tool. <span>Useful signals.</span></h2><p>Un périmètre volontairement simple : collecter, normaliser et présenter les métriques système sans complexité inutile.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card"><span class="feature-icon">⌁</span><h3>CPU</h3><p>Utilisation processeur mesurée avec psutil pour obtenir un instantané de la charge.</p><small>PROCESSING</small></article>
+        <article class="feature-card"><span class="feature-icon">▤</span><h3>Memory</h3><p>Taux d’utilisation de la RAM et mémoire disponible, exprimée en gigaoctets.</p><small>MEMORY</small></article>
+        <article class="feature-card"><span class="feature-icon">◫</span><h3>Storage</h3><p>Espace utilisé et espace libre sur le système de fichiers racine.</p><small>DISK</small></article>
+      </div>
+    </section>
+    <section class="section architecture">
+      <div class="section-heading"><p class="eyebrow">02 / UNDER THE HOOD</p><h2>Simple by <span>design.</span></h2><p>Une chaîne de collecte courte, testable et facile à faire évoluer.</p></div>
+      <div class="pipeline"><div><small>01</small><b>collect_metrics()</b><span>Collecte des données</span></div><i>→</i><div><small>02</small><b>Normalisation</b><span>Dictionnaire de métriques</span></div><i>→</i><div><small>03</small><b>Output</b><span>Terminal ou JSON</span></div></div>
+      <div class="stack-list" id="quickstart"><span>PYTHON</span><span>PSUTIL</span><span>SHUTIL</span><span>UNITTEST</span><span>GITHUB ACTIONS</span></div>
+    </section>
+    <section class="quickstart">
+      <div><p class="eyebrow">03 / GET STARTED</p><h2>Run it <span>locally.</span></h2><p>Les mesures sont lues sur la machine qui exécute le script. Cette page est une présentation du projet, pas un accès aux ressources de ton ordinateur.</p></div>
+      <div class="code-card"><div class="code-head"><span>TERMINAL</span><span>LOCAL SETUP</span></div><pre><code><em>git clone</em> https://github.com/johannafoolchand/linux-system-monitor.git
+<em>cd</em> linux-system-monitor
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+
+<span class="comment"># Human-readable report</span>
+python monitor.py
+
+<span class="comment"># Machine-readable output</span>
+python monitor.py --json</code></pre></div>
+    </section>
+  </main>
+  <footer><span>© 2026 JOHANNA FOOLCHAND</span><span>BUILT WITH PYTHON <b>✦</b> SYSTEMS & AUTOMATION</span><a href="https://github.com/johannafoolchand/linux-system-monitor" target="_blank" rel="noreferrer">SOURCE CODE ↗</a></footer>
+</body>
+</html>
