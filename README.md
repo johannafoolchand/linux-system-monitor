@@ -1,12 +1,14 @@
-# ✦ Linux System Monitor
+# Linux System Monitor
 
-> A lightweight Python tool to inspect CPU, memory and disk usage from your terminal.
+> A lightweight Python CLI to inspect CPU, memory and disk usage from your terminal.
+
+<sub><b>Project page:</b> <a href="https://linux-system-monitor-foolchandjohanna-7482.vercel.app">Live project overview</a> · <b>Source code:</b> <a href="https://github.com/johannafoolchand/linux-system-monitor">GitHub repository</a></sub>
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-9B8AC4?style=flat-square&logo=python&logoColor=white)
 ![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20macOS-C9A7C8?style=flat-square)
 [![Tests](https://github.com/johannafoolchand/linux-system-monitor/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/johannafoolchand/linux-system-monitor/actions/workflows/tests.yml)
 
-A small systems-monitoring project built to practise Python, Linux fundamentals, dependency management and CI automation. The visual identity is intentionally soft; the implementation stays focused on readable, maintainable code.
+A small systems-monitoring project built to practise Python, Linux fundamentals, dependency management and CI automation. The online page presents the project; actual system metrics are collected locally by the CLI on the machine where the script runs.
 
 ## Features
 
@@ -14,11 +16,12 @@ A small systems-monitoring project built to practise Python, Linux fundamentals,
 - RAM usage and available memory
 - Disk usage and free space for the root filesystem
 - Human-readable output in the terminal
+- JSON output for scripts and automation
 - Automated tests and GitHub Actions checks
 
 ## Architecture
 
-The script collects a one-time snapshot, normalises the values in a dictionary, then formats the result for terminal output.
+The script collects a one-time snapshot, normalises the values in a dictionary, then formats the result for terminal output or JSON.
 
 ```mermaid
 flowchart TD
@@ -30,13 +33,9 @@ flowchart TD
     D --> G["Metrics dictionary"]
     E --> G
     F --> G
-    G --> H["display_metrics()"]
-    H --> I["Terminal report"]
+    G --> H["display_metrics() or JSON"]
+    H --> I["Terminal output"]
 ```
-
-## Preview
-
-Run the script to display a snapshot of your machine's current resource usage.
 
 ## Requirements
 
@@ -56,8 +55,16 @@ python -m pip install -r requirements.txt
 
 ## Usage
 
+Human-readable report:
+
 ```bash
 python monitor.py
+```
+
+Machine-readable JSON:
+
+```bash
+python monitor.py --json
 ```
 
 ## Run the tests
@@ -70,12 +77,11 @@ python -m unittest discover -s tests -v
 
 ```text
 linux-system-monitor/
-├── .github/
-│   └── workflows/
-│       └── tests.yml
-├── tests/
-│   └── test_monitor.py
-├── .gitignore
+├── .github/workflows/tests.yml
+├── tests/test_monitor.py
+├── index.html
+├── styles.css
+├── favicon.svg
 ├── monitor.py
 ├── requirements.txt
 └── README.md
@@ -88,6 +94,7 @@ linux-system-monitor/
 - Organising code into reusable functions
 - Writing unit tests with mocks
 - Automating checks with GitHub Actions
+- Publishing a responsive project page with Vercel
 
 ## Roadmap
 
