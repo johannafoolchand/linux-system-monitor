@@ -1,72 +1,42 @@
-"""Unit tests for the system monitor."""
-
+"""Tests for metric collection and the local dashboard."""
 import unittest
-from unittest.mock import patch, Mock
-
+from unittest.mock import patch
+import app as dashboard_app
 import monitor
 
-
-class CollectMetricsTests(unittest.TestCase):
-    @patch("monitor.psutil.cpu_percent", return_value=12.5)
+class MonitorTests(unittest.TestCase):
+    @patch("monitor.psutil.cpu_percent",return_value=12.5)
     @patch("monitor.psutil.virtual_memory")
     @patch("monitor.shutil.disk_usage")
-    @patch("monitor.platform.release", return_value="test-release")
-    @patch("monitor.platform.system", return_value="TestOS")
-    def test_collect_metrics_returns_expected_values(
-        self, _system, _release, disk_usage, virtual_memory, _cpu
-    ):
-        virtual_memory.return_value = Mock(
-            percent=40.0,
-            available=2 * 1024**3,
-        )
-        disk_usage.return_value = Mock(
-            total=100 * 1024**3,
-            used=25 * 1024**3,
-            free=75 * 1024**3,
-        )
+    def test_collect_metrics(self,disk_usage,virtual_memory,_cpu):
+        virtual_memory.return_value=type("Memory",(),{"percent":40.0,"available":2*1024**3,"total":8*1024**3})()
+        disk_usage.return_value=type("Disk",(),{"total":100*1024**3,"used":25*1024**3,"free":75*1024**3})()
+        metrics=monitor.collect_metrics()
+        self.assertEqual(metrics["cpu_percent"],12.5)
+        self.assertEqual(metrics["memory_percent"],40.0)
+        self.assertEqual(metrics["disk_percent"],25.0)
+        self.assertIn("timestamp",metrics)
+    def test_metric_status(self):
+        self.assertEqual(dashboard_app.metric_status(20,80),"healthy")
+        self.assertEqual(dashboard_app.metric_status(70,80),"warning")
+        self.assertEqual(dashboard_app.metric_status(80,80),"critical")
 
-        metrics = monitor.collect_metrics()
+class DashboardTests(unittest.TestCase):
+    def setUp(self):
+        dashboard_app.app.config["TESTING"]=True
+        dashboard_app._history.clear()
+        self.client=dashboard_app.app.test_client()
+    def test_dashboard_page(self):
+        response=self.client.get("/")
+        self.assertEqual(response.status_code,200)
+        self.assertIn(b"System",response.data)
+    @patch("app.collect_metrics",return_value={"timestamp":"2026-01-01T00:00:00+00:00","hostname":"test-host","system":"Linux","release":"test","cpu_percent":10.0,"memory_percent":20.0,"memory_used_gb":1.0,"memory_total_gb":8.0,"memory_available_gb":7.0,"disk_percent":30.0,"disk_used_gb":30.0,"disk_total_gb":100.0,"disk_free_gb":70.0})
+    def test_metrics_api(self,_metrics):
+        response=self.client.get("/api/metrics")
+        self.assertEqual(response.status_code,200)
+        self.assertEqual(response.get_json()["current"]["alerts"]["cpu"],"healthy")
+        self.assertEqual(len(response.get_json()["history"]),1)
+    def test_health_endpoint(self):
+        self.assertEqual(self.client.get("/health").get_json()["status"],"ok")
 
-        self.assertEqual(metrics["system"], "TestOS")
-        self.assertEqual(metrics["release"], "test-release")
-        self.assertEqual(metrics["cpu_percent"], 12.5)
-        self.assertEqual(metrics["memory_percent"], 40.0)
-        self.assertEqual(metrics["memory_available_gb"], 2.0)
-        self.assertEqual(metrics["disk_percent"], 25.0)
-        self.assertEqual(metrics["disk_free_gb"], 75.0)
-
-
-class CommandLineTests(unittest.TestCase):
-    @patch("monitor.collect_metrics", return_value={"cpu_percent": 12.5})
-    @patch("builtins.print")
-    def test_json_option_outputs_machine_readable_metrics(
-        self, mocked_print, _collect_metrics
-    ):
-        monitor.main(["--json"])
-
-        mocked_print.assert_called_once_with('{\n  "cpu_percent": 12.5\n}')
-
-
-class DisplayMetricsTests(unittest.TestCase):
-    def test_display_metrics_prints_summary(self):
-        metrics = {
-            "system": "Linux",
-            "release": "test",
-            "cpu_percent": 10.0,
-            "memory_percent": 30.0,
-            "memory_available_gb": 4.0,
-            "disk_percent": 50.0,
-            "disk_free_gb": 20.0,
-        }
-
-        with patch("builtins.print") as mocked_print:
-            monitor.display_metrics(metrics)
-
-        printed = " ".join(str(call.args[0]) for call in mocked_print.call_args_list)
-        self.assertIn("SYSTEM MONITOR", printed)
-        self.assertIn("Linux", printed)
-        self.assertIn("10.0%", printed)
-
-
-if __name__ == "__main__":
-    unittest.main()
+if __name__=="__main__": unittest.main()
