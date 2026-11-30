@@ -2,7 +2,7 @@
 
 > Local Python monitoring dashboard for CPU, RAM and disk usage, with a CLI mode, rolling history and configurable alert thresholds.
 
-**Live project overview:** https://linux-system-monitor-five.vercel.app · **Source:** https://github.com/johannafoolchand/linux-system-monitor
+**Live project overview:** https://linux-system-monitor-13liyz7vl-foolchandjohanna-7482.vercel.app · **Source:** https://github.com/johannafoolchand/linux-system-monitor
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-9B8AC4?style=flat-square&logo=python&logoColor=white)
 ![Flask](https://img.shields.io/badge/Flask-local%20dashboard-C9A7C8?style=flat-square&logo=flask&logoColor=white)
