@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090711"><meta name="description" content="Tableau de bord local de supervision CPU, RAM et disque.">
+<title>System Monitor — Live Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static',filename='dashboard.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+<script src="{{ url_for('static',filename='dashboard.js') }}" defer></script></head>
+<body><div class="shell">
+<header class="topbar"><a class="brand" href="/"><span class="brand-icon">⌁</span><span>JFOOLCHAND <small>SYSTEMS / OBSERVABILITY</small></span></a><div class="live"><i></i> LIVE MONITORING <span id="connection">CONNECTING</span></div></header>
+<main><section class="heading"><div><p class="eyebrow">LOCAL INFRASTRUCTURE / TELEMETRY</p><h1>System <span>overview.</span></h1><p class="sub" id="host">Collecte des métriques de cette machine…</p></div><div class="refresh"><span>ACTUALISATION</span><strong>2 SEC</strong><small id="updated">En attente des premières données</small></div></section>
+<section class="cards" aria-label="Indicateurs système">
+<article class="metric-card"><div class="card-top"><span>CPU LOAD</span><span class="dot" id="cpu-dot"></span></div><div class="reading"><strong id="cpu-value">--</strong><span>%</span></div><div class="track"><i id="cpu-bar"></i></div><div class="card-bottom"><span>Processeur</span><b id="cpu-status">—</b></div></article>
+<article class="metric-card"><div class="card-top"><span>MEMORY</span><span class="dot" id="memory-dot"></span></div><div class="reading"><strong id="memory-value">--</strong><span>%</span></div><div class="track"><i id="memory-bar"></i></div><div class="card-bottom"><span id="memory-detail">RAM utilisée</span><b id="memory-status">—</b></div></article>
+<article class="metric-card"><div class="card-top"><span>STORAGE</span><span class="dot" id="disk-dot"></span></div><div class="reading"><strong id="disk-value">--</strong><span>%</span></div><div class="track"><i id="disk-bar"></i></div><div class="card-bottom"><span id="disk-detail">Espace utilisé</span><b id="disk-status">—</b></div></article></section>
+<section class="chart-panel"><div class="panel-head"><div><p class="eyebrow">PERFORMANCE / HISTORY</p><h2>Resource timeline</h2></div><div class="legend"><span><i class="cpu-key"></i>CPU</span><span><i class="ram-key"></i>RAM</span><span><i class="disk-key"></i>DISK</span></div></div><div class="chart-wrap"><canvas id="history-chart" aria-label="Historique CPU RAM et disque"></canvas><div class="chart-empty" id="chart-empty">En attente de données…</div></div></section>
+<section class="bottom-grid"><article class="info-panel"><p class="eyebrow">SYSTEM / DETAILS</p><h2>Machine information</h2><dl><div><dt>Hostname</dt><dd id="hostname">—</dd></div><div><dt>Operating system</dt><dd id="system">—</dd></div><div><dt>Memory capacity</dt><dd id="ram-total">—</dd></div><div><dt>Storage capacity</dt><dd id="disk-total">—</dd></div></dl></article>
+<article class="info-panel alerts"><p class="eyebrow">THRESHOLDS / ALERTS</p><h2>Alert configuration</h2><p>Warning à 80 % du seuil configuré ; critique au seuil maximal.</p><div class="thresholds"><span>CPU <b id="cpu-threshold">80%</b></span><span>RAM <b id="memory-threshold">85%</b></span><span>DISK <b id="disk-threshold">90%</b></span></div><p class="note">Modifiables via CPU_WARNING, MEMORY_WARNING et DISK_WARNING.</p></article></section>
+<footer><span>LINUX SYSTEM MONITOR <b>✦</b> PYTHON / PSUTIL / FLASK</span><span>Les données restent sur cette machine.</span><a href="https://github.com/johannafoolchand/linux-system-monitor">SOURCE CODE ↗</a></footer></main></div></body></html>
