@@ -1,49 +1,30 @@
 # Linux System Monitor
 
-> A lightweight Python CLI to inspect CPU, memory and disk usage from your terminal.
+> Local Python monitoring dashboard for CPU, RAM and disk usage, with a CLI mode, rolling history and configurable alert thresholds.
 
-<sub><b>Project page:</b> <a href="https://linux-system-monitor-foolchandjohanna-7482.vercel.app">Live project overview</a> · <b>Source code:</b> <a href="https://github.com/johannafoolchand/linux-system-monitor">GitHub repository</a></sub>
+**Live project overview:** https://linux-system-monitor-five.vercel.app · **Source:** https://github.com/johannafoolchand/linux-system-monitor
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-9B8AC4?style=flat-square&logo=python&logoColor=white)
-![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20macOS-C9A7C8?style=flat-square)
+![Flask](https://img.shields.io/badge/Flask-local%20dashboard-C9A7C8?style=flat-square&logo=flask&logoColor=white)
+![psutil](https://img.shields.io/badge/psutil-system%20metrics-9B8AC4?style=flat-square)
 [![Tests](https://github.com/johannafoolchand/linux-system-monitor/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/johannafoolchand/linux-system-monitor/actions/workflows/tests.yml)
 
-A small systems-monitoring project built to practise Python, Linux fundamentals, dependency management and CI automation. The online page presents the project; actual system metrics are collected locally by the CLI on the machine where the script runs.
+## What it does
 
-## Features
+The monitor reads metrics from the computer where the Python process runs. It includes two ways to use it:
 
-- CPU usage percentage
-- RAM usage and available memory
-- Disk usage and free space for the root filesystem
-- Human-readable output in the terminal
-- JSON output for scripts and automation
-- Automated tests and GitHub Actions checks
+- **Web dashboard:** local Flask app with live CPU, memory and storage cards, a rolling 120-sample history chart, host information and alert states.
+- **CLI:** one-shot snapshots, JSON output or continuous terminal refresh.
 
-## Architecture
+The dashboard refreshes every two seconds. Alert thresholds default to CPU 80%, RAM 85% and disk 90%. A warning is shown at 80% of the configured threshold; critical status begins at the threshold.
 
-The script collects a one-time snapshot, normalises the values in a dictionary, then formats the result for terminal output or JSON.
+## Dashboard preview
 
-```mermaid
-flowchart TD
-    A["User runs monitor.py"] --> B["main()"]
-    B --> C["collect_metrics()"]
-    C --> D["psutil: CPU and RAM"]
-    C --> E["shutil: disk usage"]
-    C --> F["platform: OS details"]
-    D --> G["Metrics dictionary"]
-    E --> G
-    F --> G
-    G --> H["display_metrics() or JSON"]
-    H --> I["Terminal output"]
-```
+The hosted Vercel page is a project overview. The actual monitoring dashboard must run locally because a static website cannot read the CPU, memory or disks of your private computer.
 
-## Requirements
+## Run the local dashboard
 
-- Python 3.10 or newer
-- Linux or macOS
-- `psutil`
-
-## Installation
+Requirements: Python 3.10+.
 
 ```bash
 git clone https://github.com/johannafoolchand/linux-system-monitor.git
@@ -51,58 +32,94 @@ cd linux-system-monitor
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+python app.py
 ```
 
-## Usage
+Open **http://127.0.0.1:5000** in your browser. The API is available at `/api/metrics` and the health check at `/health`. Stop the server with `Ctrl+C`.
 
-Human-readable report:
+### Configure alert thresholds
+
+Set environment variables before starting the app:
+
+```bash
+CPU_WARNING=75 MEMORY_WARNING=80 DISK_WARNING=88 python app.py
+```
+
+On Windows PowerShell, set each variable with `$env:CPU_WARNING="75"` before running `python app.py`.
+
+## CLI usage
+
+One snapshot:
 
 ```bash
 python monitor.py
 ```
 
-Machine-readable JSON:
+JSON output:
 
 ```bash
 python monitor.py --json
 ```
 
-## Run the tests
+Continuous terminal monitoring:
+
+```bash
+python monitor.py --watch
+python monitor.py --watch --interval 5
+```
+
+The minimum refresh interval is one second. Stop continuous mode with `Ctrl+C`.
+
+## API response
+
+`GET /api/metrics` returns the latest system snapshot, the in-memory history (up to 120 samples), alert states and configured thresholds. History resets when the local app restarts; no metrics are sent to a third-party service.
+
+## Tests
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
+Tests cover metric collection, threshold classification, dashboard rendering, API response and health endpoint. GitHub Actions runs the suite on Python 3.10, 3.11 and 3.12.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A[Browser dashboard] -->|poll every 2 seconds| B[Flask API]
+    B --> C[psutil and system calls]
+    C --> D[CPU / RAM / Disk]
+    D --> E[Rolling history]
+    D --> F[Threshold evaluation]
+    E --> G[JSON response]
+    F --> G
+    G --> A
+    H[CLI] --> C
+```
+
 ## Project structure
 
 ```text
-linux-system-monitor/
-├── .github/workflows/tests.yml
+.
+├── app.py
+├── monitor.py
+├── requirements.txt
+├── templates/dashboard.html
+├── static/dashboard.css
+├── static/dashboard.js
 ├── tests/test_monitor.py
 ├── index.html
 ├── styles.css
-├── favicon.svg
-├── monitor.py
-├── requirements.txt
-└── README.md
+└── .github/workflows/tests.yml
 ```
 
-## What I practised
+## Next improvements
 
-- Collecting system metrics with Python and `psutil`
-- Working with CPU, memory and disk information
-- Organising code into reusable functions
-- Writing unit tests with mocks
-- Automating checks with GitHub Actions
-- Publishing a responsive project page with Vercel
-
-## Roadmap
-
-- [ ] Add a continuous refresh mode
-- [ ] Add configurable warning thresholds
-- [x] Export metrics to JSON
-- [ ] Package the tool for easier installation
+- [ ] Persist history to SQLite between restarts
+- [ ] Add process-level CPU and memory breakdown
+- [ ] Add multi-host monitoring through a secured agent
+- [ ] Add optional notifications (email or webhook)
 
 ---
 
-Made with care by [Johanna Foolchand](https://github.com/johannafoolchand).
+Made by [Johanna Foolchand](https://github.com/johannafoolchand).
