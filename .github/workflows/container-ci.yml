@@ -28,7 +28,7 @@ jobs:
       - name: Build container image
         run: docker build --pull -t linux-system-monitor:${{ github.sha }} .
       - name: Scan image for vulnerabilities
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.28.0
         with:
           image-ref: linux-system-monitor:${{ github.sha }}
           format: table
