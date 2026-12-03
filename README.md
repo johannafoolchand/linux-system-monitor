@@ -20,7 +20,7 @@ The dashboard refreshes every two seconds. Alert thresholds default to CPU 80%, 
 
 ## Dashboard preview
 
-The hosted Vercel page is a project overview. The actual monitoring dashboard must run locally because a static website cannot read the CPU, memory or disks of your private computer.
+The hosted Vercel page is a project overview, not the live monitoring service. The dashboard reads metrics from the machine running the Python process; it cannot inspect a visitor's private computer from a static website. Run it locally or deploy the container to infrastructure you control.
 
 ## Run the local dashboard
 
@@ -35,7 +35,7 @@ python -m pip install -r requirements.txt
 python app.py
 ```
 
-Open **http://127.0.0.1:5000** in your browser. The API is available at `/api/metrics` and the health check at `/health`. Stop the server with `Ctrl+C`.
+Open **http://127.0.0.1:5000** in your browser. This command uses Flask's development server. The API is available at `/api/metrics` and the health check at `/health`. Stop the server with `Ctrl+C`.
 
 ### Configure alert thresholds
 
@@ -141,7 +141,7 @@ This repository also demonstrates a container-to-Kubernetes delivery path:
 docker compose up --build
 ```
 
-Open **http://localhost:5000**. Stop with `docker compose down`.
+Open **http://localhost:5000**. The container uses Gunicorn, a production WSGI server. Stop with `docker compose down`.
 
 ### Deploy to Kubernetes
 
@@ -163,3 +163,19 @@ kubectl port-forward svc/nightwatch 8080:80
 ```
 
 The sample Kubernetes manifests use the local image name by default. A real cluster needs an image in a registry reachable by its nodes. No registry credentials or cloud account are committed to this repository.
+
+
+## Linux host service
+
+A hardened systemd unit is available in `deploy/systemd/`. Follow its [deployment guide](deploy/systemd/README.md) to run the dashboard under a dedicated service account with Gunicorn. The app has no built-in authentication: keep it on a trusted network, or place it behind an authenticated TLS reverse proxy before sharing access.
+
+## Useful commands
+
+```bash
+make install
+make test
+make run
+make docker-build
+make docker-up
+make docker-down
+```
