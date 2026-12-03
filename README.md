@@ -123,3 +123,43 @@ flowchart TD
 ---
 
 Made by [Johanna Foolchand](https://github.com/johannafoolchand).
+
+
+## DevOps deployment lab
+
+This repository also demonstrates a container-to-Kubernetes delivery path:
+
+- **Docker:** small Python image, non-root runtime user, dependency check and container health check.
+- **Docker Compose:** local launch with a read-only root filesystem, dropped capabilities and no-new-privileges.
+- **Kubernetes:** Deployment and ClusterIP Service with readiness/liveness probes, resource requests/limits and restricted pod/container security contexts.
+- **Helm:** reusable chart with configurable image, replicas, resources and alert thresholds.
+- **CI:** GitHub Actions runs the unit suite, builds the image and scans it with Trivy for HIGH/CRITICAL vulnerabilities.
+
+### Run with Docker Compose
+
+```bash
+docker compose up --build
+```
+
+Open **http://localhost:5000**. Stop with `docker compose down`.
+
+### Deploy to Kubernetes
+
+Build the image and make it available to your cluster:
+
+```bash
+docker build -t linux-system-monitor:latest .
+kubectl apply -f k8s/deployment.yaml
+kubectl port-forward svc/linux-system-monitor 8080:80
+```
+
+Open **http://localhost:8080**. For a remote cluster, push the image to a registry accessible by the cluster and update the image reference in `k8s/deployment.yaml`.
+
+### Deploy with Helm
+
+```bash
+helm upgrade --install nightwatch ./helm/linux-system-monitor
+kubectl port-forward svc/nightwatch 8080:80
+```
+
+The sample Kubernetes manifests use the local image name by default. A real cluster needs an image in a registry reachable by its nodes. No registry credentials or cloud account are committed to this repository.
