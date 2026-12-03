@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090711">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Linux System Monitor — outil Python léger pour surveiller CPU, mémoire et stockage depuis le terminal.">
+  <meta name="description" content="Linux System Monitor — dashboard Python pour surveiller CPU, mémoire et stockage, avec Docker, Kubernetes et CI.">
   <meta property="og:title" content="Linux System Monitor | Johanna Foolchand">
-  <meta property="og:description" content="Un outil Python simple pour observer les ressources système, avec tests automatisés et CI.">
+  <meta property="og:description" content="Dashboard local de métriques système, conteneurisé et prêt pour Kubernetes.">
   <meta property="og:type" content="website">
   <title>Linux System Monitor — Python · Systems</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -27,9 +27,9 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="pulse"></span> PYTHON PROJECT <span class="eyebrow-divider">/</span> LINUX & SYSTEMS</p>
         <h1>Understand your<br><span>system.</span></h1>
-        <p class="lead">Un moniteur système léger en Python pour obtenir une lecture claire des ressources essentielles : processeur, mémoire vive et stockage.</p>
+        <p class="lead">Un dashboard Python pour observer les ressources essentielles d’une machine, avec API Flask, historique, alertes et chaîne de déploiement conteneurisée.</p>
         <div class="actions"><a class="button button-primary" href="https://github.com/johannafoolchand/linux-system-monitor" target="_blank" rel="noreferrer">Explorer le dépôt <span>↗</span></a><a class="button button-quiet" href="#quickstart">Installation rapide <span>↓</span></a></div>
-        <div class="hero-meta"><span><i></i> Python 3.10+</span><span>Linux · macOS</span><span>CLI · JSON</span></div>
+        <div class="hero-meta"><span><i></i> Python 3.10+</span><span>Linux · macOS</span><span>FLASK · DOCKER · K8S</span></div>
       </div>
       <div class="terminal" aria-label="Exemple de sortie du terminal, valeurs illustratives">
         <div class="terminal-bar"><div class="window-dots"><i></i><i></i><i></i></div><span>system-monitor — preview</span><span class="terminal-lock">● LOCAL</span></div>
@@ -49,10 +49,10 @@
       </div>
     </section>
     <section class="stats" aria-label="Résumé du projet">
-      <div><strong>03</strong><span>ressources surveillées</span></div><div><strong>02</strong><span>formats de sortie</span></div><div><strong>CI</strong><span>tests automatisés</span></div><div><strong>1</strong><span>dépendance principale</span></div>
+      <div><strong>03</strong><span>ressources surveillées</span></div><div><strong>120</strong><span>points d’historique</span></div><div><strong>CI</strong><span>tests + scan image</span></div><div><strong>K8S</strong><span>Helm & Kubernetes</span></div>
     </section>
     <section class="section" id="stack">
-      <div class="section-heading"><p class="eyebrow">01 / CAPABILITIES</p><h2>Small tool. <span>Useful signals.</span></h2><p>Un périmètre volontairement simple : collecter, normaliser et présenter les métriques système sans complexité inutile.</p></div>
+      <div class="section-heading"><p class="eyebrow">01 / CAPABILITIES</p><h2>Small tool. <span>Useful signals.</span></h2><p>Une application légère : collecte, API, visualisation, alertes et déploiement reproductible.</p></div>
       <div class="feature-grid">
         <article class="feature-card"><span class="feature-icon">⌁</span><h3>CPU</h3><p>Utilisation processeur mesurée avec psutil pour obtenir un instantané de la charge.</p><small>PROCESSING</small></article>
         <article class="feature-card"><span class="feature-icon">▤</span><h3>Memory</h3><p>Taux d’utilisation de la RAM et mémoire disponible, exprimée en gigaoctets.</p><small>MEMORY</small></article>
@@ -60,12 +60,12 @@
       </div>
     </section>
     <section class="section architecture">
-      <div class="section-heading"><p class="eyebrow">02 / UNDER THE HOOD</p><h2>Simple by <span>design.</span></h2><p>Une chaîne de collecte courte, testable et facile à faire évoluer.</p></div>
+      <div class="section-heading"><p class="eyebrow">02 / UNDER THE HOOD</p><h2>Simple by <span>design.</span></h2><p>Du poste local au conteneur : les mêmes métriques sont exposées par une API puis visualisées dans le navigateur.</p></div>
       <div class="pipeline"><div><small>01</small><b>collect_metrics()</b><span>Collecte des données</span></div><i>→</i><div><small>02</small><b>Normalisation</b><span>Dictionnaire de métriques</span></div><i>→</i><div><small>03</small><b>Output</b><span>Terminal ou JSON</span></div></div>
-      <div class="stack-list" id="quickstart"><span>PYTHON</span><span>PSUTIL</span><span>SHUTIL</span><span>UNITTEST</span><span>GITHUB ACTIONS</span></div>
+      <div class="stack-list" id="quickstart"><span>PYTHON</span><span>FLASK</span><span>PSUTIL</span><span>DOCKER</span><span>KUBERNETES</span><span>HELM</span><span>GITHUB ACTIONS</span><span>TRIVY</span></div>
     </section>
     <section class="quickstart">
-      <div><p class="eyebrow">03 / GET STARTED</p><h2>Run it <span>locally.</span></h2><p>Les mesures sont lues sur la machine qui exécute le script. Cette page est une présentation du projet, pas un accès aux ressources de ton ordinateur.</p></div>
+      <div><p class="eyebrow">03 / GET STARTED</p><h2>Run it <span>locally.</span></h2><p>Lance le dashboard localement ou via Docker. Les mesures sont celles de la machine qui exécute le processus ; cette page reste une présentation du projet.</p></div>
       <div class="code-card"><div class="code-head"><span>TERMINAL</span><span>LOCAL SETUP</span></div><pre><code><em>git clone</em> https://github.com/johannafoolchand/linux-system-monitor.git
 <em>cd</em> linux-system-monitor
 python3 -m venv .venv
